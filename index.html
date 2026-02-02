@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be My Valentine? 💕</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            background-color: #FFB6C1;
+            background-image:
+                radial-gradient(circle, #FF69B4 10%, transparent 10%),
+                radial-gradient(circle, #FF69B4 10%, transparent 10%);
+            background-size: 60px 60px;
+            background-position: 0 0, 30px 30px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Dancing Script', cursive;
+        }
+
+        .valentine-card {
+            background-color: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(255, 105, 180, 0.3);
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card-header-text {
+            color: #FF1493;
+            font-size: 1.8rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 30px;
+            line-height: 1.4;
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            position: relative;
+            min-height: 60px;
+        }
+
+        .btn-yes {
+            background-color: #FF1493;
+            border: none;
+            color: white;
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-yes:hover {
+            background-color: #FF69B4;
+            transform: scale(1.1);
+        }
+
+        .btn-no {
+            background-color: #ddd;
+            border: none;
+            color: #666;
+            padding: 12px 40px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .btn-no.moving {
+            position: absolute;
+        }
+
+        .btn-no-placeholder {
+            position: relative;
+        }
+
+        .celebration {
+            display: none;
+            text-align: center;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .celebration.show {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        .heart-animation {
+            font-size: 5rem;
+            animation: heartbeat 1s infinite;
+        }
+
+        @keyframes heartbeat {
+
+            0%,
+            100% {
+                transform: scale(1);
+            }
+
+            25% {
+                transform: scale(1.2);
+            }
+
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        .celebration-text {
+            color: #FF1493;
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 20px;
+            animation: bounce 0.6s ease infinite;
+        }
+
+        @keyframes bounce {
+
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #FF69B4;
+            animation: fall 3s linear infinite;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(500px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        .floating-hearts {
+            position: absolute;
+            font-size: 2rem;
+            animation: float-up 4s ease-in infinite;
+            opacity: 0;
+        }
+
+        @keyframes float-up {
+            0% {
+                transform: translateY(0) scale(0);
+                opacity: 0;
+            }
+
+            50% {
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(-300px) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="valentine-card">
+        <audio id="bgMusic" loop preload="auto" volume="0.5">
+            <source src="https://cdn.trendybeatz.com/audio/Wizkid-Come-Closer-Drake-[TrendyBeatz.com].mp3" type="audio/mpeg">
+        </audio>
+
+        <div id="question-section">
+            <h1 class="card-header-text">
+                Oluomachi Maria-Theresa Obinna, will you be my Valentine?
+            </h1>
+            <div class="button-container" id="buttonContainer">
+                <button class="btn-yes" id="yesBtn">Yes! 💕</button>
+                <div class="btn-no-placeholder" id="noPlaceholder">
+                    <button class="btn-no" id="noBtn">No</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="celebration" id="celebration">
+            <div class="heart-animation">💕💖💗💝💓</div>
+            <h2 class="celebration-text">Yay! I'm so happy! 🎉</h2>
+            <p style="color: #FF69B4; font-size: 1.2rem; margin-top: 20px;">
+                This is going to be the best Valentine's Day ever! ✨
+            </p>
+            <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExOHpueGZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3bmZ3JmVwPXYxX2ludGVybmFsX2dpZl9ieV9pZCZjdD1n/KztT2c4u8mYYUiMKdJ/giphy.gif"
+                alt="Happy" style="max-width: 100%; margin-top: 20px; border-radius: 15px;">
+        </div>
+    </div>
+
+    <script>
+        const noBtn = document.getElementById('noBtn');
+        const yesBtn = document.getElementById('yesBtn');
+        const questionSection = document.getElementById('question-section');
+        const celebration = document.getElementById('celebration');
+        const buttonContainer = document.getElementById('buttonContainer');
+        const noPlaceholder = document.getElementById('noPlaceholder');
+        const card = document.querySelector('.valentine-card');
+        const bgMusic = document.getElementById('bgMusic');
+
+        // Make the "No" button move away when hovering or trying to click
+        noBtn.addEventListener('mouseenter', moveButton);
+        noBtn.addEventListener('click', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        // For mobile/touch devices
+        noBtn.addEventListener('touchstart', (e) => {
+            e.preventDefault();
+            moveButton();
+        });
+
+        function moveButton() {
+            // Add the moving class to make it absolutely positioned
+            if (!noBtn.classList.contains('moving')) {
+                noBtn.classList.add('moving');
+                // Set initial position relative to the placeholder
+                const btnRect = noBtn.getBoundingClientRect();
+                const placeholderRect = noPlaceholder.getBoundingClientRect();
+                noBtn.style.left = (btnRect.left - placeholderRect.left) + 'px';
+                noBtn.style.top = (btnRect.top - placeholderRect.top) + 'px';
+            }
+
+            const placeholderRect = noPlaceholder.getBoundingClientRect();
+            const btnRect = noBtn.getBoundingClientRect();
+
+            // Calculate available space
+            const maxX = 150;
+            const maxY = 100;
+
+            // Generate random position
+            const randomX = (Math.random() * maxX * 2) - maxX;
+            const randomY = (Math.random() * maxY * 2) - maxY;
+
+            noBtn.style.transform = `translate(${randomX}px, ${randomY}px)`;
+        }
+
+        // Handle "Yes" button click
+        yesBtn.addEventListener('click', () => {
+            questionSection.style.display = 'none';
+            celebration.classList.add('show');
+
+            // Play background music with a small delay
+            setTimeout(() => {
+                bgMusic.volume = 0.5;
+                bgMusic.play().then(() => {
+                    console.log('Music playing successfully!');
+                }).catch(error => {
+                    console.log('Audio playback failed:', error);
+                    // Try again after a short delay
+                    setTimeout(() => bgMusic.play(), 100);
+                });
+            }, 100);
+
+            // Create floating hearts
+            createFloatingHearts();
+
+            // Create confetti
+            createConfetti();
+        });
+
+        function createFloatingHearts() {
+            const hearts = ['❤️', '💕', '💖', '💗', '💝', '💓'];
+
+            for (let i = 0; i < 15; i++) {
+                setTimeout(() => {
+                    const heart = document.createElement('div');
+                    heart.className = 'floating-hearts';
+                    heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                    heart.style.left = Math.random() * 100 + '%';
+                    heart.style.animationDelay = Math.random() * 2 + 's';
+                    card.appendChild(heart);
+
+                    setTimeout(() => heart.remove(), 4000);
+                }, i * 200);
+            }
+        }
+
+        function createConfetti() {
+            const colors = ['#FF1493', '#FF69B4', '#FFB6C1', '#FF85C1', '#FFC0CB'];
+
+            for (let i = 0; i < 30; i++) {
+                setTimeout(() => {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                    confetti.style.animationDelay = Math.random() + 's';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    card.appendChild(confetti);
+
+                    setTimeout(() => confetti.remove(), 3000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+
+</html>
